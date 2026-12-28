@@ -1,0 +1,152 @@
+* { box-sizing: border-box; }
+
+body { margin: 0; background: #000; }
+
+/* Home and project are two full-screen layers, one on top of the other. */
+.home {
+  overflow: clip; /* a flying sticker must never add a page scrollbar */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 0;
+}
+
+img { display: block; width: 100%; height: auto; }
+
+/* As big as fits both ways: 88% of the width, or the full height less padding. */
+.fridge {
+  position: relative;
+  aspect-ratio: 900 / 1400;
+  width: min(88vw, (100vh - 48px) * 900 / 1400);
+  width: min(88vw, (100svh - 48px) * 900 / 1400);
+}
+
+/* A fixed place on the door. */
+.spot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  z-index: var(--z);
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+.spot:has(.flying) { z-index: 30; }
+
+/* The sticker has no transform of its own, so Flip is free to use it. */
+.sticker {
+  display: block;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+.sticker.flying {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* GSAP moves this image (sticker-motion.js). CSS only handles its shadow.
+   pointer-events: none keeps the hover area on the link, which never moves. */
+.sticker img {
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgb(60 35 0 / 0.35));
+  transition: filter 0.25s ease-out;
+}
+
+/* Lifted: the shadow drops away and softens. */
+.spot:has(:focus-visible) { z-index: 20; }
+.sticker:focus-visible img { filter: drop-shadow(0 12px 9px rgb(60 35 0 / 0.35)); }
+
+@media (hover: hover) {
+  .spot:hover { z-index: 20; }
+  .sticker:hover img { filter: drop-shadow(0 12px 9px rgb(60 35 0 / 0.35)); }
+}
+
+/* Pressed: flat against the door again. */
+.sticker:active img {
+  filter: drop-shadow(0 1px 1px rgb(60 35 0 / 0.35));
+  transition-duration: 0.08s;
+}
+
+/* Still flying in (sticker-landing.js): above the door, with a far shadow. */
+.spot:has(.landing) { z-index: 15; }
+.sticker.landing { pointer-events: none; }
+.sticker.landing img { filter: drop-shadow(0 22px 14px rgb(60 35 0 / 0.3)); }
+
+/* Dark ring with a light edge: visible on the cream door and on black. */
+.sticker:focus-visible {
+  outline: 3px solid #1238d6;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #fff;
+  border-radius: 8px;
+}
+
+/* ---------- project ---------- */
+.project {
+  position: fixed;
+  inset: 0;
+  overflow: hidden auto;
+  scrollbar-gutter: stable both-edges; /* a scrollbar must not nudge the title */
+  padding: 88px 20px 64px;
+  color: #f4f1ea;
+  font: 18px/1.5 system-ui, sans-serif;
+}
+.project[inert] { overflow: hidden; } /* closed: no leftover scrollbar on the fridge */
+.bar, .project-content, .next { opacity: 0; } /* project-view.js fades these in */
+
+.bar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: 16px;
+}
+.bar a { justify-self: end; color: inherit; }
+
+.back {
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #222;
+  color: inherit;
+  cursor: pointer;
+}
+.back svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.back:hover { background: #3a3a3a; }
+.back:focus-visible, .bar a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.title-slot {
+  position: relative;
+  z-index: 1;
+  width: min(72vw, 420px);
+  margin: 0 auto 40px;
+  transform: rotate(-4deg);
+}
+.title-slot.small { width: min(40vw, 190px); }
+.project-content { max-width: 1000px; margin: 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker img { transition: none; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
