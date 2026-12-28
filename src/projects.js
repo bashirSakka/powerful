@@ -4,29 +4,39 @@ const work = (slug) =>
 
 // Each one becomes a sticker and a page: one picture, a headline and a text.
 // notes (short design observations) and palette (colour name: value) are optional.
+// size is the sticker picture's width and height in pixels.
+// brand.packs and brand.slogan describe its pictures to people who cannot see them.
 // brand is an invented fridge product inspired by the character, shown as a fan concept.
-// Any text that still says "Placeholder" or "Add the artist" is yours to fill in.
 export const characters = [
   {
     slug: 'spiderman',
     name: 'Spider-Man',
     color: '#d9dfe8',
-    sticker: '/stickers/spiderman-cutout.png',
+    sticker: '/stickers/spiderman-cutout.webp',
+    size: [239, 270],
     headline: 'Why Spider-Man is on my fridge',
-    text: 'Placeholder: write two or three sentences here about why you picked this sticker.',
+    text: 'He earns his place with his eyes. Two sharp white shapes fill most of the mask, and the rest of him shrinks to make room: small hands, short legs, boots stuck out in front. The stare says superhero, the pose says toddler, and the sticker works because it never picks one.',
     brand: {
       name: 'Stringer',
       headline: 'String cheese that sticks around',
       text: 'Peel it, pull it, hang on to it. The wordmark leans like it is mid-swing, and the web behind the packs always leads your eye back to the middle one.',
+      packs: 'packs of string cheese',
+      slogan: 'Hang in there',
       images: work('spiderman'),
     },
-    details: { Type: 'Sticker', Artwork: 'Add the artist and rights holder' },
+    details: {
+      'First appearance': 'Amazing Fantasy #15, 1962',
+      'Created by': 'Stan Lee and Steve Ditko',
+      Rights: 'Marvel',
+      Artwork: 'Artist not identified',
+    },
   },
   {
     slug: 'batman',
     name: 'Batman',
     color: '#e3dccb',
-    sticker: '/stickers/batman-cutout.png',
+    sticker: '/stickers/batman-cutout.webp',
+    size: [830, 448],
     headline: 'A shape before a person',
     text: 'Shrink this sticker to the size of a coin and you would still know who it is. The wings do the work of a logo, and the face only appears when you come closer. It is the quietest sticker on the door, and the hardest to ignore.',
     notes: [
@@ -39,20 +49,23 @@ export const characters = [
       name: 'Blackout',
       headline: 'Cold brew for the night shift',
       text: 'A black can with almost nothing on it. One plain word, one pale moon and one silhouette, because this customer does not do small talk.',
+      packs: 'cans of cold brew',
+      slogan: 'No sugar. No smile.',
       images: work('batman'),
     },
     details: {
       'First appearance': 'Detective Comics #27, 1939',
       'Created by': 'Bob Kane and Bill Finger',
       Rights: 'DC',
-      Artwork: 'Add the artist',
+      Artwork: 'Artist not identified',
     },
   },
   {
     slug: 'hulk',
     name: 'Hulk',
     color: '#ddd3ea',
-    sticker: '/stickers/hulk-cutout.png',
+    sticker: '/stickers/hulk-cutout.webp',
+    size: [552, 651],
     headline: 'Lettering you can feel',
     text: 'No face, no body, just a fist and four letters. It still says everything about the character: too big, too heavy and out of patience. The word looks less like it was written and more like it was dropped.',
     notes: [
@@ -65,20 +78,23 @@ export const characters = [
       name: 'Smash',
       headline: 'Guacamole with anger issues',
       text: 'The lid never stood a chance. Slab letters knock into each other, and purple behind the green makes both of them louder.',
+      packs: 'tubs of guacamole',
+      slogan: 'Angry avocados only',
       images: work('hulk'),
     },
     details: {
       'First appearance': 'The Incredible Hulk #1, 1962',
       'Created by': 'Stan Lee and Jack Kirby',
       Rights: 'Marvel',
-      Artwork: 'Add the artist',
+      Artwork: 'Artist not identified',
     },
   },
   {
     slug: 'spongebob',
     name: 'SpongeBob',
     color: '#cfe6ea',
-    sticker: '/stickers/spongebob-cutout.png',
+    sticker: '/stickers/spongebob-cutout.webp',
+    size: [712, 603],
     headline: 'Square, and happy about it',
     text: 'Kitchen sponges are not known for their charm, which is what makes this one so good. He is a box with arms, thrown wide open as if you just came home. He sits low on the door and cheers up everything above him.',
     notes: [
@@ -91,6 +107,8 @@ export const characters = [
       name: 'Soak',
       headline: 'Pineapple soda, fully absorbed',
       text: 'Fat, soft letters that look as if they have been left in water. Yellow on top, sea blue below, and bubbles all the way up.',
+      packs: 'cans of pineapple soda',
+      slogan: 'Drink like a sponge',
       images: work('spongebob'),
     },
     details: {
@@ -104,7 +122,8 @@ export const characters = [
     slug: 'kirby',
     name: 'Kirby',
     color: '#cfe3d6',
-    sticker: '/stickers/kirby-cutout.png',
+    sticker: '/stickers/kirby-cutout.webp',
+    size: [698, 555],
     headline: 'The power of a circle',
     text: 'Start with a circle. Add two eyes, two feet and a small open mouth, then stop. Kirby is proof that a character does not need much detail to have a lot of personality, and that knowing when to stop is a skill.',
     notes: [
@@ -117,20 +136,23 @@ export const characters = [
       name: 'Puff',
       headline: 'Marshmallows, gone in one breath',
       text: 'Round letters, a round window and no capitals. Nothing on the bag has a sharp corner, so it feels soft before you open it.',
+      packs: 'bags of marshmallows',
+      slogan: 'One bite. All of it.',
       images: work('kirby'),
     },
     details: {
       'First appearance': "Kirby's Dream Land, 1992",
       'Created by': 'Masahiro Sakurai',
       Rights: 'Nintendo and HAL Laboratory',
-      Artwork: 'Add the artist',
+      Artwork: 'Artist not identified',
     },
   },
   {
     slug: 'wolverine',
     name: 'Wolverine',
     color: '#d3dbe6',
-    sticker: '/stickers/wolverine-cutout.png',
+    sticker: '/stickers/wolverine-cutout.webp',
+    size: [662, 633],
     headline: 'Small, cross, do not touch',
     text: 'Everything about this version should be cute: the huge head, the short legs, the tiny boots. Then you reach the claws and the frown. It is a bad mood in a small package, stuck at exactly the height where you reach for the door.',
     notes: [
@@ -143,20 +165,23 @@ export const characters = [
       name: 'Grump',
       headline: 'Mustard with a short temper',
       text: 'Hazard yellow, heavy black letters and three long slashes. It is only mustard, but it would like you to ask first.',
+      packs: 'bottles of mustard',
+      slogan: 'Sharp. Very sharp.',
       images: work('wolverine'),
     },
     details: {
       'First appearance': 'The Incredible Hulk #180, 1974',
       'Created by': 'Len Wein, John Romita Sr. and Herb Trimpe',
       Rights: 'Marvel',
-      Artwork: 'Add the artist',
+      Artwork: 'Artist not identified',
     },
   },
   {
     slug: 'mario',
     name: 'Mario',
     color: '#efe0bd',
-    sticker: '/stickers/mario-cutout.png',
+    sticker: '/stickers/mario-cutout.webp',
+    size: [574, 713],
     headline: 'Designed by its limits',
     text: 'The cap, the moustache and the overalls began as practical fixes. Early arcade screens had very few pixels, so hair, a mouth and moving arms were hard to show. The machines got better, and the fixes stayed, because by then they were the character.',
     notes: [
@@ -169,18 +194,20 @@ export const characters = [
       name: 'Boing',
       headline: 'Tomato sauce with a run-up',
       text: 'The letters bounce and no two land at the same height. Red sauce, a blue lid and a cream label keep the colours as simple as the overalls.',
+      packs: 'jars of tomato sauce',
+      slogan: 'Leaps off the spoon',
       images: work('mario'),
     },
     details: {
       'First appearance': 'Donkey Kong, 1981',
       'Created by': 'Shigeru Miyamoto',
       Rights: 'Nintendo',
-      Artwork: 'Add the artist',
+      Artwork: 'Artist not identified',
     },
   },
 ]
 
-export const contact = { slug: 'contact', name: 'Say hi', sticker: '/stickers/contact.svg' }
+export const contact = { slug: 'contact', name: 'Say hi', sticker: '/stickers/contact.svg', size: [551, 161.5] }
 
 // Every sticker that opens a page.
 export const pages = characters

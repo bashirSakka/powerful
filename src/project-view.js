@@ -49,11 +49,15 @@ export function initProjectView() {
     else gsap.to(targets, { opacity, ...options })
   }
 
+  // Read from the HTML attributes, so it works before the picture has loaded.
+  const shapeOf = (link) => {
+    const img = link.querySelector('img')
+    return `${img.getAttribute('width')} / ${img.getAttribute('height')}`
+  }
+
   // Both parents keep the sticker's shape while it is away.
   function keepShape(link, spot) {
-    const { naturalWidth, naturalHeight } = link.querySelector('img')
-    if (!naturalWidth) return // not loaded yet
-    spot.style.aspectRatio = slot.style.aspectRatio = `${naturalWidth} / ${naturalHeight}`
+    spot.style.aspectRatio = slot.style.aspectRatio = shapeOf(link)
   }
 
   // Move the real sticker element to a new parent, then animate from where it was.
@@ -101,9 +105,8 @@ export function initProjectView() {
   function prepareNext(project, instant) {
     const following = pages[(pages.indexOf(project) + 1) % pages.length] // last loops to first
     const link = linkFor(following.slug)
-    const { naturalWidth, naturalHeight } = link.querySelector('img')
     nextSlot.classList.toggle('small', !following.images)
-    if (naturalWidth) nextSlot.style.aspectRatio = `${naturalWidth} / ${naturalHeight}`
+    nextSlot.style.aspectRatio = shapeOf(link)
 
     // It is still on the door, fading out with the rest. Take it once that is done.
     if (instant) put(link, nextSlot)

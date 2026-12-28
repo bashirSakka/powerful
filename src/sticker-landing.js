@@ -29,9 +29,8 @@ function land(link, i) {
 export function startLanding(home) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  // Lowest layer first, so no sticker has to slide in under another.
-  const layer = (link) => Number(getComputedStyle(link.parentElement).zIndex)
-  const links = [...home.querySelectorAll('.sticker')].sort((a, b) => layer(a) - layer(b))
+  // Top of the door to the bottom: main.js already puts them in that order.
+  const links = [...home.querySelectorAll('.sticker')]
   let timeline = null
 
   links.forEach((link) => link.classList.add('landing'))

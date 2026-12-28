@@ -21,8 +21,7 @@ const placement = {
 
 const items = [
   ...pages.map((p) => ({ ...p, href: `#/${p.slug}` })),
-  // TODO: put your real address here.
-  { ...contact, href: 'mailto:hello@example.com' },
+  { ...contact, href: 'mailto:bashirsakka003@gmail.com' },
 ].map((item) => ({ ...item, ...placement[item.name] }))
 
 // Top to bottom, so the Tab key follows what you see.
@@ -30,10 +29,10 @@ items.sort((a, b) => a.y - b.y)
 
 // The spot holds the place on the door and never moves. The sticker inside can leave.
 const hasPage = (slug) => pages.some((p) => p.slug === slug)
-const sticker = ({ slug, name, sticker, href, x, y, w, r, z }) => `
+const sticker = ({ slug, name, sticker, size, href, x, y, w, r, z }) => `
   <div class="spot" style="--x:${x}%; --y:${y}%; --w:${w}%; --r:${r}deg; --z:${z}">
     <a class="sticker" href="${href}" ${hasPage(slug) ? `data-project="${slug}"` : ''}>
-      <img src="${sticker}" alt="${name}" draggable="false">
+      <img src="${sticker}" alt="${name}" width="${size[0]}" height="${size[1]}" draggable="false">
     </a>
   </div>`
 
@@ -50,7 +49,7 @@ document.querySelector('#app').innerHTML = `
       <button class="back" type="button" aria-label="Back to the fridge">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>
       </button>
-      <span>Your name</span>
+      <span>Bashir Sakka</span>
       <a href="${items.find((item) => item.slug === 'contact').href}">Say hi</a>
     </header>
     <h1 class="title-slot"></h1>

@@ -4,10 +4,19 @@
 const SIZES = [[1600, 900], [1200, 1500], [1200, 1500], [1200, 1200]]
 const LABELS = ['packaging', 'slogan poster', 'logo pattern', 'logo badge']
 
+// Say what each picture shows, including the words printed on it.
+const brandAlts = ({ name, brand }) => [
+  `Three ${brand.name} ${brand.packs}, with ${name} on the front`,
+  `Poster of ${name} with the slogan: ${brand.slogan}`,
+  `${brand.name} packaging on a pattern of repeated ${brand.name} logos`,
+  `${brand.name} logo across a round badge`,
+]
+
 // width and height reserve the space before the picture has loaded.
+// lazy: the browser fetches it only when you scroll near it.
 const picture = (project, i) => `
-  <img src="${project.images[i]}" alt="${project.name} ${LABELS[i]}"
-       width="${SIZES[i][0]}" height="${SIZES[i][1]}">`
+  <img src="${project.images[i]}" alt="${project.alts?.[i] ?? `${project.name} ${LABELS[i]}`}"
+       width="${SIZES[i][0]}" height="${SIZES[i][1]}" loading="lazy">`
 
 const gallery = (project) => `
   <div class="gallery">
@@ -17,7 +26,9 @@ const gallery = (project) => `
   </div>`
 
 // Character pages: the fridge product invented for that character.
-const brandSection = ({ name, brand }) => `
+const brandSection = ({ name, brand: data }) => {
+  const brand = { ...data, alts: brandAlts({ name, brand: data }) }
+  return `
   <section class="brand" aria-label="${brand.name}, a brand for ${name}">
     <div class="intro" data-reveal>
       <h2>${brand.headline}</h2>
@@ -29,12 +40,14 @@ const brandSection = ({ name, brand }) => `
     <div class="hero" data-reveal>${picture(brand, 0)}</div>
     ${gallery(brand)}
   </section>`
+}
 
 export const projectPage = (project) => `
   ${project.images
     ? `<div class="hero">${picture(project, 0)}</div>`
     : `<div class="hero portrait" style="background:${project.color}">
-         <img src="${project.sticker}" alt="${project.name}">
+         <!-- Empty alt: the title above is the same picture and already says the name. -->
+         <img src="${project.sticker}" alt="">
        </div>`}
 
   <section class="intro" data-reveal>
